@@ -1,0 +1,6 @@
+# Only chat.php is public. Block config, data, composer files and vendor code.
+Options -Indexes
+
+<FilesMatch "^(?!chat\.php$).*$">
+    Require all denied
+</FilesMatch>

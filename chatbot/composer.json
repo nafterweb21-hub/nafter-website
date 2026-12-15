@@ -1,0 +1,13 @@
+{
+    "name": "nafter/sales-chatbot",
+    "description": "Nafter website sales chatbot backend (Claude API)",
+    "type": "project",
+    "require": {
+        "php": "^8.1",
+        "anthropic-ai/sdk": "^1.21",
+        "guzzlehttp/guzzle": "^7"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

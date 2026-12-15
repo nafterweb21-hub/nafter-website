@@ -1,0 +1,17 @@
+<?php
+/**
+ * Copy this file to chat-config.local.php (same folder) and fill in the values.
+ * chat-config.local.php is gitignored - never commit the real API key.
+ */
+return [
+    // Create a key at https://platform.claude.com/ (Console > API keys).
+    // Alternatively leave this empty and set the ANTHROPIC_API_KEY environment variable on the server.
+    'anthropic_api_key' => '',
+
+    // Where new chatbot leads are emailed.
+    'lead_email' => 'hi@nafter.in',
+
+    // Demo mode: scripted replies without an API key, for local testing only.
+    // Leads are still saved. Keep this false on the live website.
+    'demo_mode' => false,
+];

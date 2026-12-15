@@ -1,0 +1,61 @@
+/* Nafter sales chatbot widget */
+.nfc-root{--nfc-brand:#016599;--nfc-brand-2:#029CE3;--nfc-ink:#0f172a;--nfc-muted:#64748b;--nfc-line:#e2e8f0;--nfc-bg:#fff;--nfc-soft:#EBF5FB;
+  position:fixed;right:20px;bottom:20px;z-index:9999;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;color:var(--nfc-ink)}
+.nfc-root *{box-sizing:border-box}
+.nfc-launcher{display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:600 14px/1 inherit;font-family:inherit;
+  background:linear-gradient(135deg,var(--nfc-brand),var(--nfc-brand-2));box-shadow:0 10px 30px rgba(1,101,153,.35);transition:transform .15s ease,box-shadow .15s ease}
+.nfc-launcher:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(1,101,153,.42)}
+.nfc-launcher:focus-visible,.nfc-panel button:focus-visible,.nfc-input:focus-visible{outline:2px solid var(--nfc-brand-2);outline-offset:2px}
+.nfc-launcher svg{width:22px;height:22px;flex:none}
+.nfc-root.is-open .nfc-launcher{display:none}
+
+.nfc-panel{display:none;flex-direction:column;width:380px;height:min(600px,calc(100vh - 40px));background:var(--nfc-bg);border:1px solid var(--nfc-line);border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(15,23,42,.22)}
+.nfc-root.is-open .nfc-panel{display:flex;animation:nfc-in .18s ease-out}
+@keyframes nfc-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.nfc-head{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;color:#fff;background:linear-gradient(135deg,var(--nfc-brand),var(--nfc-brand-2))}
+.nfc-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-weight:700;flex:none}
+.nfc-title{flex:1;min-width:0}
+.nfc-title strong{display:block;font-size:15px}
+.nfc-title span{font-size:12px;opacity:.85;display:flex;align-items:center;gap:6px}
+.nfc-title span::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.nfc-icon-btn{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;opacity:.9}
+.nfc-icon-btn:hover{background:rgba(255,255,255,.16);opacity:1}
+.nfc-icon-btn svg{width:18px;height:18px}
+
+.nfc-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8fafc}
+.nfc-msg{max-width:85%;padding:10px 13px;border-radius:14px;word-wrap:break-word;overflow-wrap:anywhere}
+.nfc-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--nfc-line);border-bottom-left-radius:4px}
+.nfc-msg.user{align-self:flex-end;background:var(--nfc-brand);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.nfc-msg p{margin:0 0 6px}.nfc-msg p:last-child{margin:0}
+.nfc-msg ul{margin:4px 0 6px;padding-left:18px}.nfc-msg li{margin:2px 0}
+.nfc-msg a{color:var(--nfc-brand);text-decoration:underline;font-weight:600}
+.nfc-msg.error{border-color:#fecaca;background:#fef2f2}
+
+.nfc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--nfc-line);border-radius:14px;border-bottom-left-radius:4px}
+.nfc-typing i{width:7px;height:7px;border-radius:50%;background:var(--nfc-muted);animation:nfc-dot 1s infinite ease-in-out}
+.nfc-typing i:nth-child(2){animation-delay:.15s}.nfc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes nfc-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+.nfc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#f8fafc}
+.nfc-chip{border:1px solid #BAE6FD;background:var(--nfc-soft);color:var(--nfc-brand);border-radius:999px;padding:6px 12px;font:600 12.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.nfc-chip:hover{background:#dbeefa}
+
+.nfc-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--nfc-line);background:#fff}
+.nfc-input{flex:1;resize:none;border:1px solid var(--nfc-line);border-radius:12px;padding:10px 12px;font:14px/1.4 inherit;font-family:inherit;max-height:110px;color:var(--nfc-ink);background:#fff}
+.nfc-send{width:40px;height:40px;flex:none;border:0;border-radius:12px;background:var(--nfc-brand);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nfc-send:disabled{opacity:.45;cursor:default}
+.nfc-send svg{width:18px;height:18px}
+.nfc-foot{padding:0 12px 8px;font-size:11px;color:var(--nfc-muted);text-align:center;background:#fff}
+.nfc-foot a{color:inherit}
+
+@media (max-width:480px){
+  .nfc-root{right:12px;bottom:12px}
+  .nfc-root.is-open{right:0;bottom:0;left:0;top:0}
+  .nfc-root.is-open .nfc-panel{width:100%;height:100%;border-radius:0;border:0}
+  .nfc-launcher span{display:none}
+  .nfc-launcher{width:56px;height:56px;padding:0;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.nfc-root *{animation:none!important;transition:none!important}}
+.nfc-demo{margin-left:8px;padding:2px 6px;border-radius:6px;background:#fde68a;color:#78350f;font:700 10px/1.4 inherit;font-style:normal;letter-spacing:.04em;vertical-align:middle}

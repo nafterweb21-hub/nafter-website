@@ -3,3 +3,8 @@
 uploads/
 mail-config.local.php
 .env
+
+# Chatbot
+chatbot/chat-config.local.php
+chatbot/vendor/
+chatbot/data/

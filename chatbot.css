@@ -58,4 +58,4 @@
   .nfc-launcher{width:56px;height:56px;padding:0;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.nfc-root *{animation:none!important;transition:none!important}}
-.nfc-demo{margin-left:8px;padding:2px 6px;border-radius:6px;background:#fde68a;color:#78350f;font:700 10px/1.4 inherit;font-style:normal;letter-spacing:.04em;vertical-align:middle}
+.nfc-suggest{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}

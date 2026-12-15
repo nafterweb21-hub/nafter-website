@@ -62,7 +62,7 @@
       '<div class="nfc-chips"></div>' +
       '<form class="nfc-form"><textarea class="nfc-input" rows="1" maxlength="1500" placeholder="Type your question…" aria-label="Your message"></textarea>' +
         '<button type="submit" class="nfc-send" aria-label="Send">' + ICON_SEND + '</button></form>' +
-      '<div class="nfc-foot">AI assistant · may make mistakes · <a href="https://wa.me/918015795921" target="_blank" rel="noopener">WhatsApp a human</a></div>' +
+      '<div class="nfc-foot">Nafter Assistant · <a href="https://wa.me/918015795921" target="_blank" rel="noopener">WhatsApp a human</a></div>' +
     '</section>';
 
   var body = root.querySelector('.nfc-body');
@@ -76,6 +76,22 @@
     el.className = 'nfc-msg ' + role + (extra ? ' ' + extra : '');
     if (role === 'user') el.textContent = text; else el.innerHTML = render(text);
     body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+  }
+  // "Related topics" buttons under the latest answer; clicking one asks about it.
+  function suggest(list) {
+    var old = body.querySelector('.nfc-suggest');
+    if (old) old.remove();
+    if (!list || !list.length) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'nfc-suggest';
+    list.slice(0, 3).forEach(function (title) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nfc-chip'; b.textContent = title;
+      b.addEventListener('click', function () { wrap.remove(); ask(title); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
     body.scrollTop = body.scrollHeight;
   }
   function renderAll() {
@@ -123,14 +139,10 @@
     post({ action: 'message', message: text, page: location.pathname })
       .then(function (res) {
         typing.remove();
-        if (res && res.demo && !root.querySelector('.nfc-demo')) {
-          var tag = document.createElement('em');
-          tag.className = 'nfc-demo'; tag.textContent = 'DEMO MODE';
-          root.querySelector('.nfc-title strong').appendChild(tag);
-        }
         if (res && res.ok && res.reply) {
           log.push({ role: 'bot', text: res.reply }); save();
           bubble('bot', res.reply);
+          suggest(res.suggestions);
         } else {
           bubble('bot', (res && res.error) || 'Sorry, something went wrong. Please email hi@nafter.in or WhatsApp +91 8015795921.', 'error');
         }

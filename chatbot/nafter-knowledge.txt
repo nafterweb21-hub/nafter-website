@@ -1,0 +1,440 @@
+# Nafter Technologies — Chatbot Knowledge File
+#
+# Source: the nafter.in website pages (December 2026).
+# The chatbot searches this file and shows the best matching topic as its answer.
+# The AI version of the chatbot (with an API key) reads the whole file as its knowledge.
+#
+# HOW TO EDIT
+# - Every topic starts with a line beginning "## " (the topic title).
+# - "Link:" is the page shown as "Read more". Optional.
+# - "Keywords:" are extra search words (other ways customers may ask). Optional.
+# - Everything after that, until the next "## ", is the answer shown to the customer.
+#   Keep answers short (3-8 lines). Use **bold** and "- " bullets if needed.
+# - Lines starting with "#" (one hash and a space) are comments and are ignored.
+
+
+## About Nafter Technologies
+Link: https://nafter.in/about.html
+Keywords: who are you, company, about us, what is nafter, what do you do, founded, history, story, team size, experience, background, overview
+**Nafter Technologies** (nafter.in) is an enterprise AI agency and technology studio, founded in **2019** in Chennai by three friends with the motto *"Technology for Humanity"*.
+- 50+ AI engineers and architects
+- 100+ production deployments, 99% client satisfaction
+- Clients in 10+ countries, 29 global hubs
+We build AI agents, chatbots and voice bots, private LLMs, document AI, automation, web and mobile apps, and our own platforms like **Nafter EMS** (manufacturing ERP) and **Juzento** (retail OS).
+
+## Nafter AI Technologies (agency arm)
+Link: https://nafteraitechnologies.com/
+Keywords: nafter ai technologies, nafteraitechnologies, sister company, agency arm, same company, difference, related company
+**Nafter AI Technologies** (nafteraitechnologies.com) is the dedicated AI agency arm of Nafter Technologies (nafter.in). Both share the same engineering leadership, 29 global hubs, proprietary AI platforms and careers team.
+
+## Contact Details
+Link: https://nafter.in/contact.html
+Keywords: contact, phone, phone number, mobile, call, email, mail id, whatsapp number, reach, talk to human, talk to someone, sales team, customer care, support number, how to contact
+You can reach the Nafter team here:
+- **Email:** hi@nafter.in
+- **Phone / WhatsApp:** +91 8015795921 (https://wa.me/918015795921)
+- **Office:** DLF Cybercity, 10th Block, 124 Mount Poonamallee Rd, Manapakkam, Chennai 600089, Tamil Nadu, India
+We reply within 24 business hours by email, or immediately on WhatsApp.
+
+## Office Address & Location
+Link: https://nafter.in/contact.html
+Keywords: address, location, where, office, headquarters, hq, chennai, map, visit, directions, located, branch
+Our **Global HQ** is at:
+DLF Cybercity, 10th Block, 124 Mount Poonamallee Rd, Manapakkam, Chennai 600089, Tamil Nadu, India.
+Regional hubs include Bengaluru, Vellore, Dubai, Singapore and San Francisco, part of our 29-hub global network.
+
+## Global Hubs & Countries
+Link: https://nafter.in/contact.html
+Keywords: hubs, countries, international, global, dubai, uae, gcc, saudi, ksa, singapore, abroad, outside india, overseas, offices, regions, bengaluru, bangalore, hyderabad, mumbai, pune, noida, london, usa
+Nafter operates **29 global hubs**:
+- **India (8):** Chennai (HQ), Bengaluru, Vellore, Tirupati, Hyderabad, Mumbai, Pune, Noida
+- **GCC (6):** Dubai, Abu Dhabi, Muscat, Manama (Bahrain), Kuwait City, Jeddah
+- **ASEAN & APAC (6):** Singapore, Kuala Lumpur, Sydney, Fukuoka, Hong Kong, Taipei
+- **UK & Europe (3):** London, Moscow, Istanbul
+- **Americas & Africa (6):** San Francisco, Rio de Janeiro, Cape Town, Kigali, Nairobi, Cairo
+
+## Free 30-Min AI Audit
+Link: https://nafter.in/contact.html
+Keywords: free audit, ai audit, readiness audit, consultation, free consultation, free call, discovery call, assessment, how to start, get started, first step, meeting
+The **Free 30-Min AI Readiness Audit** is the first step for any project. In 30 minutes, our AI architect:
+- Maps your top 2-3 high-ROI automation opportunities (CRM, ERP, support, operations)
+- Reviews your data security requirements
+- Gives you an ROI-ranked plan and a scoped **14-day pilot blueprint**
+Book it on the contact page, email hi@nafter.in, or WhatsApp +91 8015795921.
+
+## How a Project Works (4 Phases)
+Link: https://nafter.in/services.html
+Keywords: process, steps, how do you work, methodology, approach, delivery, phases, lifecycle, engagement model, workflow of project
+Every project follows 4 phases:
+1. **Audit:** free 30-min discovery of your bottlenecks and ROI.
+2. **Architect:** blueprint of agents, integrations (MCP), knowledge (RAG) and guardrails.
+3. **Deploy:** production rollout on AWS, Azure, GCP, your private cloud or on-premise.
+4. **Scale:** live monitoring, automated testing (evals) and cost optimisation.
+
+## Project Timelines
+Link: https://nafter.in/services.html
+Keywords: how long, timeline, time, duration, how fast, days, weeks, delivery time, go live, launch, pilot, deadline, quick
+Typical timelines:
+- **Discovery sprint / POC:** 1-2 weeks
+- **AI pilots** (agents, RAG, workflows): staging in 2-3 weeks, production in 4-6 weeks
+- **Workflow automations:** staging in ~2 weeks, production in 3-4 weeks
+- **AI Sales Agent:** live in 14 days
+- **FloorIQ (CCTV vision):** live in 72 hours with existing cameras
+- **Nafter Civix:** teams onboarded within 48 hours
+
+## Pricing Overview
+Link: https://nafter.in/contact.html
+Keywords: price, pricing, cost, how much, charges, rate, fees, budget, quotation, quote, expensive, cheap, affordable, packages, plans, rates
+- **Custom AI projects** (agents, chatbots, automation, apps) are quoted after the **free 30-min AI audit**, based on your scope.
+- **Nafter EMS** (manufacturing ERP): Basic from **₹4,799/month** billed annually (₹5,999 billed monthly); Premium **₹7,999/month** billed annually (₹9,999 monthly).
+- **Custom development:** ₹1,500/hour.
+Would you like a free audit to get an exact quote?
+
+## IP & Source Code Ownership
+Link: https://nafter.in/about.html
+Keywords: ip, intellectual property, ownership, own the code, source code, repository, github, model weights, code ownership, rights
+**You own 100% of what we build for you.** Custom agents, fine-tuned model weights, MCP servers, RAG pipelines and full-stack applications built under your engagement transfer 100% IP ownership to your organisation. We can work directly in your GitHub/GitLab repositories.
+
+## NDA & Confidentiality
+Link: https://nafter.in/portfolio.html
+Keywords: nda, confidential, confidentiality, non disclosure, privacy agreement, secret, sensitive
+Yes, we sign NDAs. All banking, healthcare and industrial deployments are NDA-protected, and we share anonymised architecture walkthroughs during your discovery call.
+
+## Data Security & On-Premise AI
+Link: https://nafter.in/generative-ai.html
+Keywords: security, secure, data privacy, on premise, on-prem, private cloud, vpc, air gapped, data leakage, safe, gdpr, soc2, local server, offline ai, own server
+Yes, we can deploy AI **completely inside your private cloud (VPC) or on-premise GPUs** with zero external data leakage.
+- Open-weight models (Llama, Qwen, Mistral) served with vLLM
+- Role-based access control (RBAC), PII masking, audit logs
+- India DPDP Act and EU AI Act compliance controls
+
+## All AI Services (14 Capabilities)
+Link: https://nafter.in/services.html
+Keywords: services, what services, what do you offer, offerings, capabilities, solutions, list of services, catalog, what can you do, expertise
+We offer 14 AI capabilities, including:
+- AI Strategy Consulting & audits
+- Generative AI, Enterprise RAG & private LLMs
+- AI Engineering & custom MCP servers
+- Autonomous AI Agents & **AI Sales Agents**
+- Chatbots, WhatsApp bots & Voice AI
+- AI Workflow Automation (n8n, RPA) & Document Processing
+- AI Governance, Security & Managed AI Ops
+- Autonomous Drones & VisionCore
+- Web, Mobile & SaaS development
+- AI Digital Marketing, SEO & AEO
+- Nafter EMS & custom ERP
+
+## AI Strategy Consulting
+Link: https://nafter.in/ai-strategy.html
+Keywords: strategy, consulting, consultant, advisory, roadmap, ai roadmap, readiness, roi, build vs buy, which model, ai adoption, cto, leadership
+Our **AI Strategy Consulting** helps you avoid wasted pilot budgets:
+- 30-min readiness audit and ROI & cost modelling
+- Build-vs-buy and model selection (Claude, GPT, Gemini vs private Llama/Qwen/Mistral)
+- Data privacy, SOC2 and guardrail design
+- A 90-day roadmap and a 14-day pilot scope
+- Fractional AI leadership and executive workshops
+
+## Discovery Sprints & Proof of Concept (POC)
+Link: https://nafter.in/ai-strategy.html
+Keywords: poc, proof of concept, pilot, discovery sprint, prototype, trial project, mvp, test first, small project
+We run **paid 1-2 week Discovery Sprints & POCs**. You get system architecture diagrams, integration plans and a **working proof of concept** before committing to a full build.
+
+## Corporate AI Training & Workshops
+Link: https://nafter.in/ai-strategy.html
+Keywords: training, workshop, teach, upskill, corporate training, course, learn ai, team training, prompt engineering
+Yes, we run tailored corporate workshops for engineering and operations teams covering prompt engineering, MCP tool integration, agentic workflows and LLMOps evaluation.
+
+## Generative AI & Enterprise RAG
+Link: https://nafter.in/generative-ai.html
+Keywords: generative ai, genai, rag, retrieval, knowledge base, chat with documents, chat with pdf, internal search, company knowledge, sop, llm, chatgpt for company, hallucination, citations
+We turn your SOPs, PDFs and databases into **citation-grounded AI**:
+- Enterprise RAG search across SharePoint, Notion, Confluence and PDFs
+- Every answer links to the exact document page
+- Hallucination prevention with hybrid search, citation-forcing and groundedness checks
+- Runs in your private cloud if needed
+
+## Private LLMs & Fine-Tuning
+Link: https://nafter.in/generative-ai.html
+Keywords: fine tuning, fine-tune, custom llm, own model, private llm, train model, llama, qwen, mistral, lora, qlora, open source model, custom gpt
+We **fine-tune and host private LLMs** (Llama, Qwen, Mistral) using LoRA/QLoRA on your domain data (legal, clinical, technical terms), served with vLLM inside your VPC or on-premise GPUs. You own the fine-tuned weights 100%.
+
+## Creative AI & Synthetic Media
+Link: https://nafter.in/generative-ai.html
+Keywords: ai images, product photos, video avatar, dubbing, synthetic media, creative ai, ai video, image generation
+We create **brand-consistent AI product shoots, multilingual video avatars and automated dubbing** for e-commerce and marketing, using tools like Flux and ComfyUI.
+
+## AI Engineering & Custom MCP Servers
+Link: https://nafter.in/ai-engineering.html
+Keywords: mcp, model context protocol, integration, connect ai, api, connectors, data pipeline, etl, vector database, hubspot, salesforce, sap, zoho, jira, slack, postgres
+We build **custom MCP (Model Context Protocol) servers** that connect AI safely to your systems: HubSpot, Salesforce, Zoho, SAP, Jira, Slack, WhatsApp, PostgreSQL, Snowflake and custom APIs.
+- Scoped OAuth 2.1 and role-based permissions
+- Human approval for high-impact actions
+- Full audit logging and monitoring
+
+## Autonomous AI Agents
+Link: https://nafter.in/autonomous-agents.html
+Keywords: ai agents, agentic ai, autonomous agents, multi agent, swarm, digital workers, langgraph, crewai, automation agents, back office agents, finance agents, hr agents
+Our **Autonomous AI Agents** are 24/7 digital workers that plan multi-step tasks, use your tools, and hand over to humans when needed:
+- Sales & SDR agents
+- Tier-1 customer support agents
+- Voice & WhatsApp agents
+- Finance and HR agents (invoice matching, resume screening)
+- Human approval gates and confidence checks for sensitive actions
+
+## AI Sales Agents
+Link: https://nafter.in/autonomous-ai-sales-agents.html
+Keywords: sales agent, sales bot, sdr, lead qualification, sales automation, closing, follow up, lead response, inbound leads, ai salesman, sales chatbot
+Our flagship **Autonomous AI Sales Agents** qualify, pitch and close **24/7** on WhatsApp, Web, Instagram and Voice:
+- Replies in under 30 seconds
+- 30-day context-aware follow-ups
+- Books meetings (Cal.com/Calendly) and sends **Stripe/Razorpay checkout links**
+- Two-way CRM sync (HubSpot, Salesforce, Zoho, Pipedrive, GoHighLevel)
+- Instant handoff to your human closer for big deals
+**Live in 14 days.**
+
+## AI Sales Agent Plans
+Link: https://nafter.in/autonomous-ai-sales-agents.html
+Keywords: sales agent price, sales agent plans, starter agent, omnichannel closer, enterprise custom, tiers, sales agent package
+AI Sales Agents come in 3 tiers:
+- **Starter Agent:** 1 channel (WhatsApp or Web Chat), 5-stage sales flow, meeting booking, 1 CRM sync, 14-day launch
+- **Omnichannel Closer** (most popular): WhatsApp + Instagram + Web + Voice, 30-day follow-ups, Stripe & Razorpay checkout, two-way CRM sync, human handoff
+- **Enterprise Custom:** unlimited channels, custom MCP tools, private VPC, multilingual voice (EN, AR, HI, TA, FR), dedicated architect & SLA
+Pricing is shared after a free sales audit.
+
+## Chatbots & WhatsApp Bots
+Link: https://nafter.in/services.html
+Keywords: chatbot, chat bot, whatsapp bot, whatsapp chatbot, support bot, customer support, helpdesk, faq bot, booking bot, website chat, instagram bot, conversational ai
+We build **Conversational AI**:
+- **Customer support & triage bots:** resolve routine tickets and pass complex ones to staff with summaries
+- **WhatsApp AI assistants:** order tracking, appointment booking, FAQs, lead qualification
+- **Website & Instagram chat agents**
+They connect to your CRM and can hand over to a human anytime.
+
+## Voice AI Agents
+Link: https://nafter.in/autonomous-agents.html
+Keywords: voice ai, voice bot, call bot, ai calling, phone agent, ivr, receptionist, call center, telecalling, speech, languages, tamil, hindi, arabic
+Our **Voice AI agents** answer and make calls with **sub-450ms response time**, natural interruption handling, and fluency in **English, Arabic, Hindi and Tamil**. They work over phone lines (SIP) and the web, for customer service, receptionist and booking use cases.
+
+## AI Workflow Automation (n8n, RPA)
+Link: https://nafter.in/ai-workflow-automation.html
+Keywords: automation, workflow, n8n, zapier, make, rpa, robotic process automation, manual work, data entry, integrate apps, process automation, back office, tally, reconciliation, gst reconciliation
+We automate manual work with **n8n, Make, Zapier, Airtable or custom Python**:
+- CRM updates, lead research, missed-call follow-ups, onboarding
+- Invoice & GST reconciliation into Tally, SAP or Zoho Books
+- WhatsApp approvals and alerts
+- RPA for rule-based tasks
+Self-hosted n8n keeps your data private. Most workflows go live in 3-4 weeks.
+
+## Intelligent Document Processing (IDP / OCR)
+Link: https://nafter.in/intelligent-document-processing-india.html
+Keywords: document processing, idp, ocr, invoice extraction, pdf extraction, scan, data extraction, claims, insurance claims, kyc, aadhaar, pan, gst invoice, bill of lading, textract, handwritten
+**Intelligent Document Processing** reads invoices, claims and records automatically:
+- Layout-aware OCR + AI extraction (works on messy scans and regional scripts)
+- Validation (GSTIN checks, PO/GRN matching)
+- Human review only for low-confidence fields
+- Sends clean data to SAP, Tally, Zoho, EHRs or Nafter EMS
+Use cases: GST invoices, insurance claims & KYC (under 3 min), healthcare records, logistics documents. Can run fully on-premise.
+
+## Healthcare AI Solutions
+Link: https://nafter.in/intelligent-document-processing-india.html
+Keywords: healthcare, hospital, clinic, medical, patient, diagnostics, lab, tpa, insurance claim, ehr, hl7, fhir, pharma
+For **healthcare**, we build:
+- TPA & cashless claim pre-authorisation copilot (cuts claim rejections)
+- On-premise patient records digitiser with doctor search (HL7/FHIR)
+- Multilingual Voice & WhatsApp patient triage and appointment booking (English, Hindi, Tamil, Arabic)
+All with on-premise privacy and India DPDP compliance.
+
+## Logistics AI Solutions
+Link: https://nafter.in/intelligent-document-processing-india.html
+Keywords: logistics, transport, freight, fleet, warehouse, 3pl, supply chain, delivery, pod, proof of delivery, customs, shipping
+For **logistics**, we build:
+- WhatsApp Proof-of-Delivery (POD) & freight invoice 3-way matching
+- Customs Bill of Lading & demurrage exception alerts
+- Warehouse & conveyor CCTV analytics with Nafter FloorIQ
+- Agentic route optimisation (one deployment saved ~$2M)
+
+## AI Governance, Compliance & Security
+Link: https://nafter.in/ai-governance-ops.html
+Keywords: governance, compliance, dpdp, eu ai act, regulation, audit logs, rbac, risk, policy, legal, cost control, model routing, openrouter
+We make enterprise AI safe and compliant:
+- Private AI infrastructure and multi-model routing (OpenRouter) to control cost
+- RBAC, agent registers, immutable logs, human approvals, cost-exhaustion protection
+- **India DPDP Act** (consent, 72-hour breach reporting, 1-year log retention) and **EU AI Act** compliance
+
+## Managed AI Ops & Fractional AI Staffing
+Link: https://nafter.in/ai-governance-ops.html
+Keywords: maintenance, support after launch, retainer, monitoring, amc, managed services, staffing, outsourcing, hire engineers, dedicated team, fractional, staff augmentation
+After launch, we offer:
+- **Managed AI Ops retainers:** 24/7 monitoring, bug fixes, recovery from API changes, prompt/pipeline optimisation, new workflows
+- **Fractional AI staffing:** dedicated automation engineers, data scientists and senior AI leads who join your team
+
+## Autonomous Drones & VisionCore
+Link: https://nafter.in/autonomous-drones.html
+Keywords: drone, drones, uav, aerial, visioncore, computer vision, defect detection, inspection, thermal, solar, refinery, ppe detection, safety camera, edge ai
+**VisionCore** and our **autonomous drones** bring AI vision to factories and sites:
+- Factory line defect inspection (cracks, welds, PCBs, packaging)
+- Thermal patrols for solar farms, refineries and power lines
+- Construction progress mapping (with Nafter Civix)
+- PPE & safety zone alerts
+Runs on edge devices (no cloud video streaming) and auto-creates tickets in Nafter EMS or Civix.
+
+## Web, Mobile & SaaS Development
+Link: https://nafter.in/full-stack-development.html
+Keywords: website, web development, app development, mobile app, android, ios, flutter, react, nextjs, saas, software development, portal, dashboard, backend, custom software, web app
+We build **AI-native web, mobile and SaaS products**:
+- Next.js / React web platforms and dashboards
+- Flutter & React Native iOS/Android apps
+- Python, Node and Go APIs
+- AI copilots and chat inside your product
+- CI/CD, Docker, Kubernetes on AWS, Azure, GCP or cPanel
+You get 100% source code ownership. We can also modernise legacy apps without downtime.
+
+## Shopify & E-Commerce
+Link: https://nafter.in/full-stack-development.html
+Keywords: shopify, ecommerce, e-commerce, online store, store website, d2c, cart recovery, abandoned cart, online shop
+We build **custom Shopify and headless storefronts** with bundle builders, ERP inventory sync and **WhatsApp AI cart recovery**. Examples: Fashion Hub Vellore (+40% conversion), Beyond Box Gifting and The Berenice.
+
+## AI Digital Marketing, SEO & AEO
+Link: https://nafter.in/ai-digital-marketing.html
+Keywords: marketing, digital marketing, seo, aeo, geo, google ranking, chatgpt ranking, ads, google ads, meta ads, facebook ads, performance marketing, llms.txt, schema, website speed
+We help your brand get recommended by **Google and AI assistants** (ChatGPT, Perplexity, Claude):
+- Answer Engine Optimisation (AEO), Schema.org and llms.txt
+- Technical SEO and Core Web Vitals speed fixes
+- AI-assisted Meta, Google and TikTok ads
+- WhatsApp cart recovery and retention journeys
+
+## Nafter Platforms (8 Products)
+Link: https://nafter.in/platform.html
+Keywords: platforms, products, own products, software products, nafter products, proprietary, saas products
+Nafter's **8 proprietary platforms**:
+- **Nafter Agentic Core:** enterprise workflow orchestrator
+- **VisionCore API:** edge computer vision & drone inspection
+- **LinguaSync Neural:** multilingual Voice AI + enterprise RAG
+- **PredictivePulse:** fraud detection, demand forecasting, SQL intelligence
+- **Nafter EMS:** manufacturing ERP
+- **Nafter Civix:** construction management OS
+- **Juzento:** retail & commerce business OS
+- **Nafter FloorIQ:** CCTV factory productivity analytics
+Pilots go live in about 14 days.
+
+## Nafter Agentic Core
+Link: https://nafter.in/platform.html
+Keywords: agentic core, orchestrator, workflow orchestration, enterprise agents platform
+**Nafter Agentic Core** is our flagship multi-step workflow orchestrator. It connects CRMs, ERPs, support desks and messaging apps through MCP and LangGraph, resolving cross-department workflows with self-healing execution. It can run in your private VPC.
+
+## LinguaSync Neural & PredictivePulse
+Link: https://nafter.in/platform.html
+Keywords: linguasync, predictivepulse, multilingual, translation, fraud detection, forecasting, demand forecast, analytics
+- **LinguaSync Neural:** low-latency multilingual Voice AI and citation-grounded enterprise RAG (e.g. bilingual English/Arabic WhatsApp voice receptionists).
+- **PredictivePulse:** real-time fraud detection, demand forecasting and executive SQL intelligence.
+
+## Nafter EMS (Manufacturing ERP)
+Link: https://nafter.in/nafter-ems.html
+Keywords: ems, erp, manufacturing, factory software, production, bom, mrp, work order, quality control, qc, ncr, coc, inventory, procurement, shop floor, plant
+**Nafter EMS** is an Industry 4.0 manufacturing ERP with 6 core modules:
+- Master data (multi-plant, BOMs, machine OEE)
+- Sales orders to work orders
+- Production & shop-floor terminals
+- Quality control (NCR, CAPA, 2-second digital COCs)
+- Procurement & inventory (auto purchase requests)
+- Analytics & reports (per-work-order profit, OEE)
+Results: 35% fewer production delays, 99.4% QC compliance.
+
+## Nafter EMS Pricing & Add-ons
+Link: https://nafter.in/nafter-ems.html
+Keywords: ems price, ems pricing, erp price, erp cost, basic plan, premium plan, add-ons, subscription, monthly, annual, license, users
+**Nafter EMS plans:**
+- **Basic** (up to 10 users): **₹4,799/month** billed annually, or ₹5,999 monthly. Sales/purchase orders, inventory, vendors, basic reports.
+- **Premium** (up to 50 users): **₹7,999/month** billed annually, or ₹9,999 monthly. Adds MRP, multi-warehouse, batch & QR tracking, API access, dedicated support.
+**Add-ons:** Mobile app ₹10,000/mo · WhatsApp alerts ₹5,000/mo · GST e-Way Bill API ₹3,000/mo · Barcode & QR tracking ₹5,000/mo · Biometric integration ₹10,000 one-time · Custom development ₹1,500/hr
+
+## Nafter EMS Integrations (GST, Tally, SAP)
+Link: https://nafter.in/nafter-ems.html
+Keywords: gst, e invoice, e-invoicing, e way bill, eway bill, barcode, qr code, tally, sap integration, biometric, whatsapp alerts, integrate erp
+Yes. Nafter EMS has **native GST e-Invoice & e-Way Bill APIs**, barcode & QR tracking, WhatsApp PO & QA alerts and biometric integration. We also build SAP/Tally connectors and custom plant workflows, and VisionCore cameras can trigger automatic quality holds.
+
+## Juzento (Retail & Commerce OS)
+Link: https://nafter.in/juzento.html
+Keywords: juzento, pos, billing software, retail software, shop software, store, multi store, inventory software, accounting software, d2c, merchant, supermarket, retail
+**Juzento** is an all-in-one cloud business OS trusted by **10,000+ merchants**:
+- Cloud POS & multi-store billing (UPI/card/cash, offline mode)
+- Omnichannel inventory & warehouses
+- Automated GST accounting & bank reconciliation
+- WhatsApp AI cart recovery & CRM
+- Staff HR, attendance & commissions
+- Real-time revenue insights in plain English
+Launch in 14 days with zero store downtime.
+
+## Nafter FloorIQ (CCTV Factory Analytics)
+Link: https://nafter.in/nafter-flooriq.html
+Keywords: flooriq, cctv, camera, factory monitoring, productivity tracking, idle time, machine downtime, conveyor, worker tracking, oee, time motion
+**Nafter FloorIQ** turns your **existing CCTV cameras** into live factory telemetry:
+- Conveyor counts, speed and jam alerts
+- Workstation work vs. idle time
+- Machine up/down time (even on old machines without sensors)
+- Worker in/out zone logs and shift reports
+**Goes live in 72 hours**, no new hardware. Book a 30-min CCTV feasibility check.
+
+## Nafter Civix (Construction Management)
+Link: https://nafter.in/nafter-civix.html
+Keywords: civix, construction, construction software, construction erp, civil engineering, builder, contractor, real estate, site management, boq, tender, project management, gantt, ra bills, infrastructure
+**Nafter Civix** is a construction & civil engineering management platform:
+- Project timelines, Gantt and milestones
+- BOQ cost estimation and tender management
+- Site monitoring with daily photos and progress reports
+- RA billing, procurement, vendors, GPS workforce attendance
+- Safety compliance, asset tracking, client portal
+- AI alerts for delays and cost overruns
+**Free trial available**; teams are onboarded within 48 hours. Integrates with QuickBooks, Xero and Sage.
+
+## Portfolio & Case Studies
+Link: https://nafter.in/portfolio.html
+Keywords: portfolio, case study, case studies, clients, previous work, past projects, examples, references, customers, testimonials, results
+Selected results:
+- **Banking:** fraud detection that cut false positives by 40%
+- **Insurance:** claims processing from days to under 3 minutes
+- **Logistics:** agentic route optimisation (~$2M saved)
+- **Manufacturing:** predictive maintenance (-45% downtime)
+- **Support:** AI agents resolving 85% of tier-1 queries
+- **E-commerce:** Fashion Hub Vellore (+40% conversion), Beyond Box Gifting, The Berenice
+- **Others:** Symbiomics (biotech), HRK Intermediate (chemicals portal), Vision One ERP
+
+## Industries We Serve
+Link: https://nafter.in/portfolio.html
+Keywords: industries, industry, sectors, domain, verticals, banking, bfsi, insurance, retail, manufacturing, healthcare
+We serve **Banking & FinTech, Insurance, Healthcare, Logistics, Manufacturing, Retail & E-commerce, Construction, Energy, and Biotech**, across India, the GCC and 10+ countries.
+
+## Technology Stack
+Link: https://nafter.in/services.html
+Keywords: technology, tech stack, tools, which ai, openai, claude, gemini, gpt, aws, azure, gcp, cloud, frameworks, languages
+We work with:
+- **AI models:** OpenAI, Anthropic Claude, Google Gemini, private Llama & Qwen
+- **Agents & integration:** MCP, LangGraph, CrewAI
+- **Voice:** LiveKit, Vapi
+- **Vector databases:** Qdrant, Pinecone, pgvector
+- **Automation:** n8n, Zapier, Make
+- **Apps & cloud:** Next.js, React, Python, Go, Flutter on AWS, Azure, GCP
+
+## Careers & Open Roles
+Link: https://nafter.in/careers.html
+Keywords: job, jobs, career, careers, hiring, vacancy, openings, work at nafter, apply, recruitment, fresher, internship, intern, resume
+We're hiring at DLF Cybercity, Chennai (12 open roles):
+- **Full-time:** Full Stack Engineer, AI Workflow Specialist, Digital Marketing Specialist, Digital Content Making Specialist
+- **Internships:** AI, AI Workflow Automation, Generative AI & RAG, AI Agent Operations, Full Stack, Digital Marketing, Sales, Marketing
+Apply on the careers page. We review every resume within 48 hours.
+
+## Interview Process & Internships
+Link: https://nafter.in/careers.html
+Keywords: interview, interview process, selection, rounds, internship conversion, full time offer, ppo, stipend
+**Interview process:** 1) portfolio/GitHub review, 2) 45-min live build or architecture discussion with an engineering lead, 3) culture & founder chat.
+**Internships:** interns work on real production AI systems, and high performers get pre-placement full-time offers.
+
+## Life & Culture at Nafter
+Link: https://nafter.in/life-at-nafter.html
+Keywords: culture, work culture, life at nafter, office environment, team, work life, perks, benefits, learning
+Our culture has three pillars: **Innovation First, Radical Collaboration and Continuous Growth**. Small high-ownership squads, direct founder mentorship, AI & cloud credits for learning, weekly Friday demos, and a modern campus at DLF Cybercity, Chennai.
+
+## Response Time & Support
+Link: https://nafter.in/contact.html
+Keywords: response time, how soon, reply, when will you respond, support hours, availability, sla, uptime
+We respond **within 24 business hours** by email (hi@nafter.in), or **immediately on WhatsApp** (+91 8015795921). After launch, Managed AI Ops retainers provide 24/7 monitoring and support.

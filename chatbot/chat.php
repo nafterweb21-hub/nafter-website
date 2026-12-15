@@ -8,8 +8,10 @@
  * Conversation history lives in the PHP session, so the browser never sends
  * (or can tamper with) earlier turns, and the API key never leaves the server.
  *
- * Claude answers from Nafter's own knowledge files (../llms.txt, ../llms-full.txt)
- * and calls the save_lead tool once a visitor shares their contact details.
+ * Two modes (set 'mode' in chat-config.local.php):
+ *   search - no API key: answers by searching nafter-knowledge.txt (knowledge-search.php)
+ *   ai     - Claude answers from nafter-knowledge.txt
+ * Both save leads; in AI mode Claude calls the save_lead tool once a visitor shares their contact details.
  * Leads are emailed to the sales team and appended to data/leads.csv as a backup.
  */
 
@@ -36,6 +38,7 @@ const CHAT_MAX_TOOL_ROUNDS    = 4;
 const CHAT_FROM_EMAIL         = 'noreply@nafter.in';
 const CHAT_FROM_NAME          = 'Nafter Website Chatbot';
 const CHAT_DATA_DIR           = __DIR__ . '/data';
+const SEARCH_MIN_SCORE        = 3.5;       // search mode: below this score the bot says it didn't find an answer
 
 $config = is_file(__DIR__ . '/chat-config.local.php') ? require __DIR__ . '/chat-config.local.php' : [];
 $apiKey    = (string) (($config['anthropic_api_key'] ?? '') ?: (getenv('ANTHROPIC_API_KEY') ?: ''));
@@ -105,17 +108,19 @@ if ($chat['turns'] >= CHAT_MAX_TURNS) {
 if (!ipAllowed($_SERVER['REMOTE_ADDR'] ?? 'unknown')) {
     reply(429, ['ok' => false, 'error' => 'Too many messages. Please try again in a little while.']);
 }
-if (!empty($config['demo_mode'])) {
-    // Testing without an API key: scripted replies, real lead saving. Never enable on the live site.
-    $demo = demoReply($userText, $chat, $page, $leadEmail);
-    $chat['history'][] = ['role' => 'user', 'content' => $userText];
-    $chat['history'][] = ['role' => 'assistant', 'content' => $demo['reply']];
-    $chat['turns']++;
-    reply(200, ['ok' => true, 'reply' => $demo['reply'], 'lead_saved' => $demo['lead_saved'], 'demo' => true]);
+// Which brain answers: 'search' (knowledge file, no API key) or 'ai' (Claude, needs an API key).
+$mode = (string) ($config['mode'] ?? (!empty($config['demo_mode']) || $apiKey === '' ? 'search' : 'ai'));
+if ($mode === 'ai' && ($apiKey === '' || !is_file(__DIR__ . '/vendor/autoload.php'))) {
+    error_log('[nafter-chat] AI mode needs an API key and vendor/ (composer install); using search mode.');
+    $mode = 'search';
 }
-if ($apiKey === '' || !is_file(__DIR__ . '/vendor/autoload.php')) {
-    error_log('[nafter-chat] Not configured: missing API key or vendor/ (run composer install).');
-    reply(200, ['ok' => true, 'reply' => fallbackMessage()]);
+if ($mode !== 'ai') {
+    $answer = searchReply($userText, $chat, $page, $leadEmail);
+    $chat['history'][] = ['role' => 'user', 'content' => $userText];
+    $chat['history'][] = ['role' => 'assistant', 'content' => $answer['reply']];
+    $chat['turns']++;
+    reply(200, ['ok' => true, 'reply' => $answer['reply'], 'suggestions' => $answer['suggestions'],
+        'lead_saved' => $answer['lead_saved'], 'mode' => 'search']);
 }
 
 require __DIR__ . '/vendor/autoload.php';
@@ -126,10 +131,12 @@ require __DIR__ . '/vendor/autoload.php';
 function systemPrompt(): string
 {
     $knowledge = '';
-    foreach (['llms.txt', 'llms-full.txt'] as $file) {
-        $path = dirname(__DIR__) . '/' . $file;
+    $files = is_file(__DIR__ . '/nafter-knowledge.txt')
+        ? [__DIR__ . '/nafter-knowledge.txt']
+        : [dirname(__DIR__) . '/llms.txt', dirname(__DIR__) . '/llms-full.txt'];
+    foreach ($files as $path) {
         if (is_file($path)) {
-            $knowledge .= "<document name=\"{$file}\">\n" . file_get_contents($path) . "\n</document>\n";
+            $knowledge .= '<document name="' . basename($path) . "\">\n" . file_get_contents($path) . "\n</document>\n";
         }
     }
 
@@ -291,116 +298,130 @@ function emailLead(array $fields, string $to): bool
 }
 
 // ============================================================================
-// Demo mode (no API key): keyword replies + real lead capture, for local testing
+// Search mode (no API key): answers from nafter-knowledge.txt + lead capture
 // ============================================================================
-function demoReply(string $text, array &$chat, string $page, string $leadEmail): array
-{
-    $chat['demo'] ??= ['name' => null, 'email' => null, 'phone' => null, 'interest' => null, 'asked' => false];
-    $d = &$chat['demo'];
-    $t = mb_strtolower($text);
 
-    // Pick up contact details from anything the visitor writes.
+function searchReply(string $text, array &$chat, string $page, string $leadEmail): array
+{
+    $chat['lead'] ??= ['name' => null, 'email' => null, 'phone' => null, 'asked' => false, 'topics' => []];
+    $d = &$chat['lead'];
+    $t = mb_strtolower(trim($text));
+    $out = static fn (string $reply, array $suggestions = [], bool $saved = false): array
+        => ['reply' => $reply, 'suggestions' => $suggestions, 'lead_saved' => $saved];
+
+    // 1. Pick up contact details from anything the visitor writes.
+    $gaveDetails = false;
     if (preg_match('/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/', $text, $m)) {
         $d['email'] = $m[0];
+        $gaveDetails = true;
     }
     if (preg_match('/\+?\d[\d\s-]{8,15}\d/', $text, $m)) {
         $d['phone'] = preg_replace('/[\s-]/', '', $m[0]);
+        $gaveDetails = true;
     }
     if (preg_match("/\b(?:my name is|i am|i'm|im|this is|name\s*[:\-])\s+([a-z][a-z.'-]*(?:\s+[a-z][a-z.'-]*)?)/i", $text, $m)
-        && !preg_match('/^(interested|looking|from|here|a|an|the)\b/i', $m[1])) {
+        && !preg_match('/^(interested|looking|from|here|a|an|the|not|just|planning|trying|working|having|getting|going)\b/i', $m[1])) {
         $d['name'] = ucwords(strtolower(trim($m[1])));
+        $gaveDetails = true;
+    }
+    // A bare name right after we asked for details ("Ravi Kumar").
+    if ($d['asked'] && $d['name'] === null && !$gaveDetails && preg_match("/^[a-z][a-z.' ]{1,40}$/i", trim($text))
+        && str_word_count($text) <= 3 && !preg_match('/^(no|yes|ok|okay|thanks|thank you|later|not now|hi|hello)\b/i', $t)) {
+        $d['name'] = ucwords(strtolower(trim($text)));
+        $gaveDetails = true;
     }
 
-    $interests = [
-        'ems'         => 'Nafter EMS',
-        'erp'         => 'Nafter EMS',
-        'juzento'     => 'Juzento',
-        'pos'         => 'Juzento',
-        'flooriq'     => 'Nafter FloorIQ',
-        'cctv'        => 'Nafter FloorIQ',
-        'civix'       => 'Nafter Civix',
-        'construction'=> 'Nafter Civix',
-        'sales agent' => 'AI Sales Agents',
-        'chatbot'     => 'Conversational AI',
-        'voice'       => 'Voice AI',
-        'rag'         => 'Enterprise RAG',
-        'document'    => 'Intelligent Document Processing',
-        'automation'  => 'AI Workflow Automation',
-    ];
-    foreach ($interests as $kw => $label) {
-        if (str_contains($t, $kw)) {
-            $d['interest'] = $label;
-            break;
-        }
-    }
-
-    // Enough details: save the lead exactly like the AI would.
+    // 2. Lead capture: save once we have a name plus email or phone.
     $hasContact = $d['email'] !== null || $d['phone'] !== null;
-    if ($d['asked'] && $hasContact && $d['name'] !== null && $chat['lead_ref'] === null) {
+    if ($chat['lead_ref'] === null && ($d['asked'] || $gaveDetails) && $hasContact && $d['name'] !== null) {
+        $topics = $d['topics'] ? implode(', ', array_slice(array_unique($d['topics']), -5)) : 'General enquiry';
         $result = saveLead([
             'name'         => $d['name'],
             'email'        => $d['email'],
             'phone'        => $d['phone'],
             'company'      => null,
-            'interest'     => $d['interest'] ?? 'General enquiry',
-            'requirements' => '(Demo mode test lead) Last message: ' . mb_substr($text, 0, 300),
+            'interest'     => end($d['topics']) ?: 'General enquiry',
+            'requirements' => "Website chat (search assistant). Topics viewed: {$topics}. Last message: " . mb_substr($text, 0, 300),
             'budget'       => null,
             'timeline'     => null,
             'next_step'    => 'free_ai_audit',
         ], $page, $leadEmail);
 
         if ($result['ok']) {
-            return ['lead_saved' => true, 'reply' => "Thanks **{$d['name']}**! I've passed your details to our team. "
-                . "Your reference is **{$result['reference']}**. They'll reach out within 24 hours to schedule your free AI audit."];
+            return $out("Thanks **{$d['name']}**! I've passed your details to our team. Your reference is **{$result['reference']}**. "
+                . "They'll contact you within 24 business hours to book your **free 30-min AI audit**.", [], true);
         }
-        return ['lead_saved' => false, 'reply' => $result['message']];
+        return $out($result['message']);
     }
-    if ($d['asked'] && $chat['lead_ref'] === null && ($hasContact || $d['name'] !== null)) {
-        $missing = $d['name'] === null ? 'your **name**' : 'your **email or phone number**';
-        return ['lead_saved' => false, 'reply' => "Got it, thanks. Could you also share {$missing}?"];
-    }
-
-    $wantsNextStep = preg_match('/\b(audit|book|demo|call|meeting|quote|contact|buy|purchase|interested|sign ?up|trial)\b/', $t);
-    if ($wantsNextStep && $chat['lead_ref'] === null) {
+    if ($chat['lead_ref'] === null && $gaveDetails) {
         $d['asked'] = true;
-        return ['lead_saved' => false, 'reply' => "Great, let's set that up! Please share your **name**, **email** and **phone number**, "
-            . 'and our team will contact you to book a **free 30-min AI audit**.'];
+        $missing = $d['name'] === null ? 'your **name**' : 'your **email or phone number**';
+        return $out("Got it, thanks. Could you also share {$missing}?");
     }
 
-    $replies = [
-        '/\b(price|pricing|cost|plan|plans|how much)\b/' =>
-            "**Nafter EMS** SaaS licensing starts from **₹4,799/month**. Custom AI projects are quoted after a free 30-min AI audit.\n"
-            . "Details: https://nafter.in/platform.html\nWould you like me to book a free audit for you?",
-        '/\b(service|services|offer|what do you do)\b/' =>
-            "We offer 14 AI capabilities, including:\n- Autonomous AI agents and AI sales agents\n- Enterprise RAG and private LLMs\n"
-            . "- Voice AI and WhatsApp chatbots\n- Workflow automation and document processing\n- AI-powered web, mobile and ERP apps\n"
-            . "Full list: https://nafter.in/services.html\nWhat would you like to automate?",
-        '/sales agent/' =>
-            "Our **AI Sales Agents** qualify leads, pitch over web, WhatsApp and voice 24/7, and sync with your CRM.\n"
-            . "Details: https://nafter.in/autonomous-ai-sales-agents.html\nShall I arrange a demo?",
-        '/\b(ems|erp|manufactur)/' =>
-            "**Nafter EMS** is a manufacturing ERP with BOM, MRP work orders, shop-floor terminals, quality gates and GST e-invoicing. "
-            . "Plans start from **₹4,799/month**.\nDetails: https://nafter.in/nafter-ems.html\nWant a demo?",
-        '/\b(juzento|pos|retail|store)/' =>
-            "**Juzento** is an all-in-one cloud business OS: POS, multi-store inventory, accounting, CRM, HR and WhatsApp cart recovery.\n"
-            . "Details: https://nafter.in/juzento.html",
-        '/\b(job|career|intern|hiring)/' =>
-            "For jobs and internships, please see https://nafter.in/careers.html",
-        '/\b(human|person|whatsapp|phone|email)\b/' =>
-            "You can reach our team at hi@nafter.in or on WhatsApp at +91 8015795921 (https://wa.me/918015795921).",
-        '/\b(thanks|thank you|thx|ok|okay|great)\b/' =>
-            "You're welcome! Is there anything else you'd like to know about Nafter?",
-        '/^(hi|hello|hey|good (morning|afternoon|evening))\b/' =>
-            "Hello! What would you like to know about Nafter: our AI services, platforms, or pricing?",
-    ];
-    foreach ($replies as $pattern => $reply) {
-        if (preg_match($pattern, $t)) {
-            return ['lead_saved' => false, 'reply' => $reply];
+    // 3. Visitor wants to buy / book / be contacted.
+    $wantsNextStep = preg_match('/\b(book|schedule|arrange|fix)\b.*\b(demo|audit|call|meeting|consultation|appointment)\b'
+        . "|\b(i want|i'd like|i would like|i need|interested in|sign me up|call me|contact me|reach me|get a quote|send.*quote|"
+        . 'buy|purchase|subscribe|start (a |the )?(free )?trial|get started|proceed)\b/', $t);
+    if ($wantsNextStep && $chat['lead_ref'] === null && !preg_match('/\b(job|career|intern|hiring|vacanc)/', $t)) {
+        $d['asked'] = true;
+        return $out("Great, let's set that up! Please share your **name**, **email** and **phone number**, and our team will contact you "
+            . 'to book a **free 30-min AI audit** and help you get started.');
+    }
+    if ($wantsNextStep && $chat['lead_ref'] !== null) {
+        return $out("Your details are already with our team (reference **{$chat['lead_ref']}**). They'll contact you soon. "
+            . 'For anything urgent, WhatsApp us at +91 8015795921 (https://wa.me/918015795921).');
+    }
+
+    // 4. Small talk.
+    if (preg_match('/^(hi+|hello|hey|hai|good (morning|afternoon|evening)|vanakkam|namaste)\b[\s!.,]*$/', $t)) {
+        return $out('Hello! What would you like to know about Nafter?', ['All AI Services (14 Capabilities)', 'Nafter EMS Pricing & Add-ons', 'Free 30-Min AI Audit']);
+    }
+    if (preg_match('/^(thanks|thank you|thx|ty|ok|okay|great|cool|nice|super|got it|fine)\b[\s!.,]*(so much|a lot)?[\s!.,]*$/', $t)) {
+        return $out("You're welcome! Is there anything else you'd like to know?");
+    }
+    if (preg_match('/^(no|nope|not now|later|no thanks|maybe later)\b[\s!.,]*$/', $t)) {
+        $d['asked'] = false;
+        return $out('No problem! Feel free to ask anything else about Nafter, or WhatsApp us anytime at +91 8015795921.');
+    }
+    if (preg_match('/\b(human|real person|agent|executive|representative|someone)\b/', $t) && preg_match('/\b(talk|speak|connect|chat)\b/', $t)) {
+        $d['asked'] = true;
+        return $out('Sure! You can reach our team directly on WhatsApp at +91 8015795921 (https://wa.me/918015795921) or email hi@nafter.in. '
+            . 'Or share your **name** and **phone number** here and we will call you back.');
+    }
+
+    // 5. Search the knowledge file.
+    require_once __DIR__ . '/knowledge-search.php';
+    $kb = new KnowledgeSearch(__DIR__ . '/nafter-knowledge.txt');
+    $hits = $kb->search($text, 3);
+
+    if ($hits === [] || $hits[0]['score'] < SEARCH_MIN_SCORE) {
+        $d['asked'] = $chat['lead_ref'] === null;
+        return $out("I'm not sure about that one. Our team can answer it for you: share your **name** and **email or phone**, "
+            . 'or WhatsApp us at +91 8015795921 (https://wa.me/918015795921).',
+            ['All AI Services (14 Capabilities)', 'Pricing Overview', 'Contact Details']);
+    }
+
+    $best = $hits[0];
+    $d['topics'][] = $best['title'];
+    $reply = $best['body'];
+    if ($best['link'] !== '') {
+        $reply .= "\n\nRead more: " . $best['link'];
+    }
+
+    // Gentle call to action on sales topics, not on every message.
+    $salesTopic = !preg_match('/careers|interview|culture|contact|address|hubs/i', $best['title']);
+    if ($salesTopic && $chat['lead_ref'] === null && count($d['topics']) % 3 === 1) {
+        $reply .= "\n\nWould you like a **free 30-min AI audit** with our team? Just say *book an audit*.";
+    }
+
+    $suggestions = [];
+    foreach (array_slice($hits, 1) as $hit) {
+        if ($hit['score'] >= max(SEARCH_MIN_SCORE, 0.55 * $best['score'])) {
+            $suggestions[] = $hit['title'];
         }
     }
-
-    return ['lead_saved' => false, 'reply' => "(Demo mode can only answer a few topics: services, pricing, EMS, Juzento, "
-        . "AI sales agents, careers, or booking an audit. The real AI answers anything about Nafter.)"];
+    return $out($reply, $suggestions);
 }
 
 // ============================================================================

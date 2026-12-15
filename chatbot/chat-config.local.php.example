@@ -11,7 +11,7 @@ return [
     // Where new chatbot leads are emailed.
     'lead_email' => 'hi@nafter.in',
 
-    // Demo mode: scripted replies without an API key, for local testing only.
-    // Leads are still saved. Keep this false on the live website.
-    'demo_mode' => false,
+    // 'search' = answers from nafter-knowledge.txt, no API key needed (free).
+    // 'ai'     = Claude writes the answers (needs anthropic_api_key above).
+    'mode' => 'search',
 ];

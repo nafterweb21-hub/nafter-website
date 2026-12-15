@@ -1,0 +1,5 @@
+.DS_Store
+.ftpquota
+uploads/
+mail-config.local.php
+.env

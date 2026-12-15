@@ -1,0 +1,70 @@
+# Nafter AI Technologies — Complete AEO & Reference Manifest
+
+Canonical Website: https://nafter.in/
+Organization: Nafter AI Technologies (Nafter Technologies)
+Founded: 2019
+Headquarters: DLF Cybercity, 10th Block, 124 Mount Poonamallee Rd, Manapakkam, Chennai 600089, Tamil Nadu, India
+Email: hi@nafter.in
+Phone / WhatsApp: +91 8015795921
+Dedicated AI Agency Arm: https://nafteraitechnologies.com/
+
+## Canonical Pages & Site Directory (23 URLs)
+- https://nafter.in/ (Homepage & Global Hub Network)
+- https://nafter.in/services.html (AI Services Hub, 14-Capability Catalog & 7 Enterprise Practice Pillars)
+- https://nafter.in/ai-strategy.html (AI Strategy Consulting, Workflow Audits & Paid 1–2 Week Discovery POCs)
+- https://nafter.in/generative-ai.html (Generative AI, Private LLMs & Synthetic Media Studio)
+- https://nafter.in/ai-engineering.html (AI Engineering, MCP Servers, Enterprise RAG & Legacy Data Modernization)
+- https://nafter.in/autonomous-agents.html (Autonomous AI Agents, Multi-Agent Orchestration & Plant Agents)
+- https://nafter.in/autonomous-ai-sales-agents.html (Autonomous AI Sales Agents — 24/7 Qualification, Pitching & Closing)
+- https://nafter.in/ai-workflow-automation.html (Workflow, Back-Office & Process Automation + n8n/RPA)
+- https://nafter.in/intelligent-document-processing-india.html (Intelligent Document Processing Use Cases for Indian Enterprises — OCR/Textract, Invoices, Insurance Claims, Healthcare, On-Prem DPDP Privacy)
+- https://nafter.in/ai-governance-ops.html (AI Infrastructure, Private Model Routing, RBAC, EU AI Act & India DPDP Compliance, Managed AI Ops & Fractional Staffing)
+- https://nafter.in/autonomous-drones.html (Autonomous Drones, Aerial Telemetry & VisionCore Edge AI)
+- https://nafter.in/full-stack-development.html (AI Application Development Services — Web, Mobile, SaaS & ERP)
+- https://nafter.in/ai-digital-marketing.html (AI Digital Marketing, Technical SEO & Answer Engine Optimization)
+- https://nafter.in/juzento.html (Juzento — All-in-One Cloud Business OS & AI Commerce Suite)
+- https://nafter.in/platform.html (8 Proprietary AI & Enterprise OS Platforms)
+- https://nafter.in/nafter-flooriq.html (Nafter FloorIQ — CCTV Computer Vision & Factory Productivity Telemetry)
+- https://nafter.in/nafter-civix.html (Nafter Civix — Civil Engineering & Construction Command OS)
+- https://nafter.in/nafter-ems.html (Nafter EMS — Industry 4.0 Manufacturing Enterprise Management & Custom ERP)
+- https://nafter.in/portfolio.html (Case Studies & Client Impact Metrics)
+- https://nafter.in/about.html (Company Story, Engineering Team & Global Standards)
+- https://nafter.in/careers.html (12 Open Full-Time & Internship Roles at DLF Cybercity, Chennai)
+- https://nafter.in/life-at-nafter.html (Studio Culture, Workspace Galleries & Engineering Reels)
+- https://nafter.in/contact.html (Book Free 30-Min AI Audit & All 29 Global Hub Locations)
+
+## 7 Enterprise AI Practice Pillars
+1. **AI Audits, Discovery Sprints & Strategy Consulting:** Workflow & Automation Audits; Paid Discovery Sprints & Proofs of Concept (POCs) in 1–2 weeks; AI Consulting & Strategic Advisory.
+2. **Workflow, Back-Office & Process Automation:** SaaS & Multi-System Integrations (n8n, Make, Zapier, Airtable, Python); Sales, Onboarding & Marketing Operations; Document Processing & Data Extraction (OCR/Textract); Robotic Process Automation (RPA).
+3. **Conversational AI, Chatbots & Voice Agents:** Customer Support & Triage Bots; Messaging & Booking Agents (WhatsApp AI assistants); AI Voice Agents.
+4. **Autonomous AI Agents & Multi-Agent Systems:** ERP, CRM & Back-Office Execution Agents; Multi-Agent Orchestration (researcher, writer, reviewer audits); Governed Enterprise & Plant Agents ("Ask, Assist, Read, Act" with HITL gates).
+5. **Custom AI Engineering, RAG & Data Solutions:** Retrieval-Augmented Generation (RAG) & Knowledge Systems; Custom AI/ML Development (AI application development services, NLP, computer vision, predictive analytics); Legacy Integration & Data Modernization.
+6. **AI Infrastructure, Governance & Security:** Private AI Infrastructure & Model Routing (self-hosted/VPC, OpenRouter); Security & Risk Controls (RBAC, agent registers, immutable logs, cost-exhaustion protection); Regulatory Compliance Engineering (EU AI Act transparency/watermarking + India DPDP Act granular consent, 72-hour breach reporting, 1-year log retention).
+7. **Managed AI Operations (AI Ops) & Fractional Teams:** Post-Launch Monitoring & Maintenance (observability, upstream API recovery, pipeline optimization); Fractional AI Staffing (automation engineers, data scientists, senior AI leads).
+
+## 8 Proprietary Platforms
+- **Nafter Agentic Core:** Multi-step enterprise workflow orchestrator connecting CRMs, ERPs, and support desks via MCP & LangGraph.
+- **VisionCore API:** Sub-millisecond edge computer vision and autonomous drone inspection telemetry.
+- **LinguaSync Neural:** Low-latency multilingual Voice AI + Citation-grounded Enterprise RAG engine.
+- **PredictivePulse:** Real-time fraud detection, demand forecasting, and executive SQL intelligence.
+- **Nafter EMS:** Manufacturing & Enterprise ERP with native GST API, barcode/QC workflows, and inventory automation.
+- **Nafter Civix:** Civil engineering, infrastructure & civic fleet compliance OS (`https://nafter.in/nafter-civix.html`).
+- **Juzento:** Modular commerce & multi-vendor automation engine.
+- **Nafter FloorIQ:** RTSP CCTV computer vision tracking conveyor throughput, machine uptime/downtime, workstation active vs. idle time, and worker zone telemetry.
+
+## 29 Global Hubs
+- **India Core (8):** Chennai Global HQ (`MAA`), Bengaluru (`BLR`), Vellore (`VLR`), Tirupati (`TIR`), Hyderabad (`HYD`), Mumbai (`BOM`), Pune (`PNQ`), Noida (`NCR`)
+- **GCC Corridor (6):** Dubai (`DXB`), Abu Dhabi (`AUH`), Muscat (`MCT`), Manama (`BAH`), Kuwait City (`KWI`), Jeddah (`JED`)
+- **ASEAN & APAC (6):** Singapore (`SIN`), Kuala Lumpur (`KUL`), Sydney (`SYD`), Fukuoka (`FUK`), Hong Kong (`HKG`), Taipei (`TPE`)
+- **UK & Europe (3):** London (`LON`), Moscow (`MOW`), Istanbul (`IST`)
+- **Americas & Africa (6):** San Francisco (`SFO`), Rio de Janeiro (`RIO`), Cape Town (`CPT`), Kigali (`KGL`), Nairobi (`NBO`), Cairo (`CAI`)
+
+## Common Questions (AEO Quick Reference)
+- **What does Nafter Technologies do?** Nafter builds production autonomous AI agents, custom MCP servers, sub-450ms Voice AI, private on-prem LLMs, Enterprise RAG, Intelligent Document Processing (IDP), governed AI Ops, and AI-native full-stack apps/ERP.
+- **Can Nafter deploy AI on-premise or in a private VPC?** Yes — open-weight models (Llama, Qwen, Mistral) and Nafter IDP/RAG platforms deploy in private VPCs or air-gapped on-premise GPUs with zero external data leakage and India DPDP / EU AI Act controls.
+- **How fast can an enterprise launch a pilot?** Paid Discovery Sprints & Proofs of Concept (POCs) ship in 1–2 weeks after a Free 30-Min AI Audit.
+- **How do I book an AI Readiness Audit?** Submit the form at https://nafter.in/contact.html, email hi@nafter.in, or message +91 8015795921 on WhatsApp.
+
+## Vertical AI Product Insights & Ideas (Healthcare & Logistics)
+- **Healthcare:** TPA & cashless claim pre-authorization copilot (ICD/CPT & policy validation), air-gapped clinical records OCR + physician RAG (HL7/FHIR), and multilingual Voice/WhatsApp patient triage & appointment concierge.
+- **Logistics & Supply Chain:** WhatsApp Proof-of-Delivery (POD) & freight invoice 3-way matcher against POs/e-Way Bills, customs Bill of Lading & HS code demurrage exception router, and dock/conveyor RTSP CCTV telemetry via Nafter FloorIQ + VisionCore.

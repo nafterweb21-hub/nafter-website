@@ -1,0 +1,31 @@
+# Nafter Technologies (nafter.in)
+
+> Nafter Technologies (nafter.in, founded 2019 — sharing its AI agency arm at nafteraitechnologies.com) is an enterprise AI agency, technology platform builder, and engineering studio headquartered at DLF Cybercity, Chennai, India, with 29 global engineering and delivery hubs.
+
+## Key Facts
+- **Primary Website:** https://nafter.in/
+- **Dedicated AI Agency Arm:** https://nafteraitechnologies.com/
+- **Global HQ:** DLF Cybercity, 10th Block, 124 Mount Poonamallee Rd, Manapakkam, Chennai 600089, Tamil Nadu, India
+- **Contact:** hi@nafter.in | +91 8015795921 (WhatsApp: https://wa.me/918015795921)
+- **Socials:** LinkedIn (https://www.linkedin.com/company/nafter-web-technologies) | Instagram (https://www.instagram.com/nafterwebtechnologies) | X (https://twitter.com/nafterweb)
+- **Scale:** 50+ AI Engineers, 100+ Production Deployments, 99% Client Satisfaction, 10+ Countries, 29 Global Hubs
+- **Full IP Ownership:** Custom agents, fine-tuned weights, MCP servers, and applications built under client engagements transfer 100% IP ownership to the client.
+
+## Core Pages
+- [Home — Enterprise AI Showcase](https://nafter.in/): Overview of Nafter capabilities, live orchestrator demo, 14 AI services, 8 proprietary platforms, interactive world map of 29 hubs, and careers.
+- [AI Services Catalog (14 Capabilities)](https://nafter.in/services.html): Agentic AI, MCP servers, Voice AI, Enterprise RAG, Private LLM fine-tuning, LLMOps, VisionCore, n8n/RPA, AEO, and Full-Stack builds.
+  - [AI Strategy Consulting](https://nafter.in/ai-strategy.html) | [Generative AI](https://nafter.in/generative-ai.html) | [AI Engineering](https://nafter.in/ai-engineering.html) | [Autonomous Agents](https://nafter.in/autonomous-agents.html) | [AI Workflow Automation](https://nafter.in/ai-workflow-automation.html) | [Intelligent Document Processing (India)](https://nafter.in/intelligent-document-processing-india.html) | [Autonomous Drones](https://nafter.in/autonomous-drones.html) | [AI Application Development Services](https://nafter.in/full-stack-development.html) | [AI Digital Marketing & AEO](https://nafter.in/ai-digital-marketing.html) | [AI Governance & Managed AI Ops](https://nafter.in/ai-governance-ops.html) | [Nafter EMS & ERP](https://nafter.in/nafter-ems.html)
+- [Autonomous AI Sales Agents](https://nafter.in/autonomous-ai-sales-agents.html): Deep dive into 24/7 AI Sales & SDR Agents that qualify leads, pitch over web/WhatsApp/voice, sync CRMs via MCP, and close deals.
+- [Platforms & Nafter EMS ERP](https://nafter.in/platform.html): 8 Proprietary Platforms plus the Nafter EMS 6-Module Manufacturing OS, 8-Stage Digital Thread, and transparent SaaS licensing starting from ₹4,799/month.
+- [Nafter FloorIQ — CCTV Computer Vision & Factory Telemetry OS](https://nafter.in/nafter-flooriq.html): Turns existing factory RTSP CCTV cameras into live conveyor throughput, machine uptime/downtime, workstation work vs. idle time, and worker in/out zone telemetry in 72 hours.
+- [Nafter Civix — Civil Engineering & Construction OS](https://nafter.in/nafter-civix.html): Enterprise construction & civil engineering operating system for BOQ/billing control, contractor governance, site telemetry, and compliance.
+- [Juzento — All-in-One Cloud Business OS](https://nafter.in/juzento.html): Unified cloud POS, multi-store inventory, automated accounting, CRM, HR, banking, and WhatsApp AI cart recovery for 10,000+ merchants.
+- [Nafter EMS — Manufacturing Enterprise Management System](https://nafter.in/nafter-ems.html): Industry 4.0 Manufacturing ERP with BOM, MRP work orders, shop-floor operator terminals, NCR/COC quality gates, and GST e-invoicing.
+- [Enterprise Portfolio & Case Studies](https://nafter.in/portfolio.html): 13 deployments across Banking, Logistics, Insurance, Healthcare, Manufacturing, and Retail (including Fashion Hub Vellore, Beyond Box Gifting, The Berenice, Symbiomics Biotech, HRK Intermediate, and Vision One ERP).
+- [About Nafter Technologies](https://nafter.in/about.html): Story since 2019 ("Technology for Humanity"), engineering leadership, and global delivery pods.
+- [Careers (12 Open Roles)](https://nafter.in/careers.html): 4 full-time roles + 8 internship tracks at DLF Cybercity, Chennai with pre-placement conversion.
+- [Life at Nafter & Culture](https://nafter.in/life-at-nafter.html): Three pillars of Nafter culture, studio bay spaces, and Life at Nafter video reels.
+- [Contact & Free 30-Min AI Audit](https://nafter.in/contact.html): Interactive 29-hub directory with real street addresses and direct AI Readiness Audit booking.
+
+## Extended Context
+- [Full Machine-Readable Documentation](https://nafter.in/llms-full.txt): Complete services, platforms, ERP pricing, real hub addresses, and FAQ reference for AI answer engines.

@@ -1,0 +1,616 @@
+/* Nafter Precision Telemetry — Kinetic Animation Engine */
+
+:root {
+  --nafter-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nafter-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth architectural page entrance */
+@keyframes nafter-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: nafter-page-enter 420ms var(--nafter-ease-out) both;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+body.nafter-leaving main {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Glowing laser scroll progress bar */
+#scroll-progress {
+  background: linear-gradient(90deg, #016599 0%, #029CE3 55%, #38BDF8 100%) !important;
+  box-shadow: 0 0 12px rgba(2, 156, 227, 0.55), 0 0 4px rgba(56, 189, 248, 0.45);
+  transition: transform 80ms linear;
+}
+
+/* Hero Neural Canvas stage */
+.nafter-hero-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nafter-hero-stage > *:not(.nafter-neural-canvas):not(.nafter-hero-aurora) {
+  position: relative;
+  z-index: 2;
+}
+
+.nafter-neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+@keyframes nafter-aurora-drift {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.nafter-hero-aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 45% at 18% 22%, rgba(2, 156, 227, 0.11) 0%, transparent 70%),
+    radial-gradient(38% 38% at 82% 28%, rgba(56, 189, 248, 0.09) 0%, transparent 72%),
+    radial-gradient(40% 40% at 55% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+  animation: nafter-aurora-drift 14s ease-in-out infinite;
+}
+
+/* Enhanced 3D perspective scroll reveal (compositor-only, no blur repaints) */
+.reveal-item {
+  opacity: 0;
+  transform: perspective(900px) translateY(28px) rotateX(5deg) scale(0.985);
+  transition:
+    opacity 540ms var(--nafter-ease-out) var(--stagger-delay, 0ms),
+    transform 600ms var(--nafter-ease-out) var(--stagger-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Kinetic Hero Entrance */
+@keyframes nafter-hero-rise {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(20px) rotateX(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+}
+
+.hero-enter {
+  animation: nafter-hero-rise 680ms var(--nafter-ease-out) both;
+}
+
+/* 3D Tilt + Cursor Spotlight Card */
+.nafter-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms var(--nafter-ease-spring),
+    border-color 200ms ease,
+    box-shadow 240ms ease;
+  will-change: transform;
+}
+
+.nafter-tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-op, 0);
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(2, 156, 227, 0.09),
+    rgba(56, 189, 248, 0.045) 40%,
+    transparent 72%
+  );
+  transition: opacity 220ms ease;
+  z-index: 3;
+}
+
+.nafter-tilt-card.bg-terminal-surface::after {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.16),
+    rgba(74, 222, 128, 0.06) 42%,
+    transparent 74%
+  );
+}
+
+.nafter-tilt-card:hover {
+  box-shadow: 0 18px 40px -14px rgba(2, 156, 227, 0.16), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
+}
+
+/* Magnetic Primary CTA + Shimmer Sweep + Click Ripple */
+.nafter-magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--nafter-ease-spring),
+    background-color 150ms ease,
+    box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.nafter-magnetic-btn::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 550ms var(--nafter-ease-out);
+}
+
+.nafter-magnetic-btn:hover::before {
+  left: 135%;
+}
+
+.nafter-magnetic-btn:hover {
+  box-shadow: 0 10px 26px -6px rgba(2, 156, 227, 0.42);
+}
+
+@keyframes nafter-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.nafter-ripple {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+  animation: nafter-ripple-expand 520ms var(--nafter-ease-out) forwards;
+}
+
+/* Terminal Telemetry Scanline & Signal Glow */
+@keyframes nafter-scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(450%);
+    opacity: 0;
+  }
+}
+
+.nafter-terminal-fx {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 44px -18px rgba(8, 18, 32, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+
+.nafter-terminal-fx::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 24%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(143, 167, 254, 0.06) 50%,
+    rgba(74, 222, 128, 0.08) 96%,
+    rgba(74, 222, 128, 0.35) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: nafter-scanline 6.5s linear infinite;
+}
+
+/* Pulsing Status Dots */
+@keyframes nafter-beacon-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(2, 156, 227, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(2, 156, 227, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(2, 156, 227, 0);
+  }
+}
+
+@keyframes nafter-signal-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+.bg-secondary.rounded-full,
+.bg-secondary-container.rounded-full {
+  animation: nafter-beacon-ping 2.2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+.bg-terminal-signal.rounded-full {
+  animation: nafter-signal-ping 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+/* Header SVG logo subtle kinetic pulse */
+header svg circle {
+  transition: transform 250ms var(--nafter-ease-spring);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+header a.group:hover svg circle {
+  transform: scale(1.25);
+}
+
+/* Respect Pause Motion & prefers-reduced-motion */
+body.motion-paused *,
+body.motion-paused *::before,
+body.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+body.motion-paused .nafter-hero-aurora,
+body.motion-paused .nafter-terminal-fx::before,
+body.motion-paused .nafter-magnetic-btn::before {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+body.motion-paused .reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+body.motion-paused .nafter-tilt-card,
+body.motion-paused .nafter-magnetic-btn {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .hero-enter,
+  .nafter-hero-aurora,
+  .nafter-terminal-fx::before,
+  .bg-secondary.rounded-full,
+  .bg-secondary-container.rounded-full,
+  .bg-terminal-signal.rounded-full {
+    animation: none !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .nafter-neural-canvas {
+    display: none !important;
+  }
+}
+
+/* Compact mobile WhatsApp FAB so it never covers full-width mobile CTAs */
+@media (max-width: 639px) {
+  .wa-fab {
+    bottom: 1rem !important;
+    right: 1rem !important;
+    padding: 0.7rem !important;
+  }
+}
+
+/* ==========================================================================
+   VATTARA AESTHETIC SYSTEM (Plus Jakarta Sans, Frosted Pill Nav, Cyan Ice)
+   ========================================================================== */
+:root {
+  --vattara-cyan: #029CE3;
+  --vattara-cyan-hover: #0284C7;
+  --vattara-cyan-deep: #016599;
+  --vattara-sky: #38BDF8;
+  --vattara-ice: #EBF5FB;
+  --vattara-ice-soft: #F3F8FD;
+  --vattara-slate-tint: #F1F6FA;
+  --vattara-border: #DCE3EC;
+  --vattara-navy: #081220;
+  --vattara-navy-card: #0D192C;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .text-display-lg, .text-display-md, .text-headline-lg {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.vattara-text-gradient {
+  background: linear-gradient(135deg, #0EA5E9 0%, #029CE3 50%, #016599 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+}
+
+/* Floating Frosted-Glass Pill Navbar */
+header.sticky {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 0.75rem 1rem 0 !important;
+  pointer-events: none;
+}
+
+header.sticky > div:first-child {
+  pointer-events: auto;
+  max-width: 1320px !important;
+  margin-left: auto;
+  margin-right: auto;
+  height: 3.75rem !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.55);
+  backdrop-filter: blur(28px) saturate(1.55);
+  border: 1px solid rgba(220, 227, 236, 0.9) !important;
+  box-shadow: 0 10px 30px -10px rgba(8, 18, 32, 0.08), 0 2px 8px -2px rgba(2, 156, 227, 0.06);
+}
+
+header.sticky nav a {
+  font-weight: 600 !important;
+  color: #2D3748;
+  transition: color 180ms ease;
+}
+
+header.sticky nav a:hover {
+  color: #029CE3 !important;
+}
+
+header.sticky nav a.text-primary {
+  color: #029CE3 !important;
+}
+
+header.sticky #motion-toggle {
+  border-radius: 9999px !important;
+  border-color: #DCE3EC !important;
+}
+
+#mobile-nav-drawer {
+  pointer-events: auto;
+  max-width: 1320px;
+  margin: 0.5rem auto 0;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.96) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid #DCE3EC !important;
+  box-shadow: 0 20px 40px -12px rgba(8, 18, 32, 0.14);
+}
+
+/* All-Pill Glowing Primary & Crisp Secondary Buttons */
+header a.bg-primary,
+header button.bg-primary,
+main a.bg-primary,
+main button.bg-primary,
+footer button.bg-primary {
+  border-radius: 9999px !important;
+  background: linear-gradient(135deg, #029CE3 0%, #0284C7 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px -6px rgba(2, 156, 227, 0.45);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
+}
+
+header a.bg-primary:hover,
+header button.bg-primary:hover,
+main a.bg-primary:hover,
+main button.bg-primary:hover,
+footer button.bg-primary:hover {
+  background: linear-gradient(135deg, #0284C7 0%, #016599 100%) !important;
+  box-shadow: 0 12px 28px -6px rgba(2, 156, 227, 0.56);
+  transform: translateY(-1px);
+}
+
+/* Secondary pill CTAs & region filter pills ONLY (never multi-line cards or tabs) */
+main a.inline-flex.px-gutter-lg.border.bg-surface-container-lowest,
+main a.inline-flex.px-gutter-lg.border.bg-surface,
+main a.px-gutter-lg.border.bg-surface-container-lowest,
+main a.px-gutter-lg.border.bg-surface,
+main button.hub-region-btn.border {
+  border-radius: 9999px !important;
+  border-color: #CBD5E1 !important;
+}
+
+main a.inline-flex.px-gutter-lg.border.bg-surface-container-lowest:hover,
+main a.inline-flex.px-gutter-lg.border.bg-surface:hover,
+main a.px-gutter-lg.border.bg-surface-container-lowest:hover,
+main a.px-gutter-lg.border.bg-surface:hover,
+main button.hub-region-btn.border:hover {
+  border-color: #029CE3 !important;
+  color: #0284C7 !important;
+  background-color: #F0F9FF !important;
+}
+
+/* Ice-Cyan Hero Stage + 40px Architectural Grid */
+.nafter-hero-stage,
+main > section:first-of-type.bg-surface,
+main > section:first-of-type.bg-surface-container-low {
+  background: linear-gradient(180deg, #EBF5FB 0%, #F4F9FE 48%, #FFFFFF 100%) !important;
+  background-image:
+    linear-gradient(to right, rgba(2, 156, 227, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 156, 227, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, #EBF5FB 0%, #F4F9FE 48%, #FFFFFF 100%) !important;
+  background-size: 40px 40px, 40px 40px, 100% 100% !important;
+}
+
+main > section:first-of-type.bg-terminal-surface {
+  background: linear-gradient(180deg, #081220 0%, #0A1628 55%, #070F1C 100%) !important;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #081220 0%, #0A1628 55%, #070F1C 100%) !important;
+  background-size: 40px 40px, 40px 40px, 100% 100% !important;
+}
+
+/* Deep Ocean-Navy Dark Sections & Footer */
+main section.bg-terminal-surface,
+footer.bg-terminal-surface {
+  background: linear-gradient(180deg, #081220 0%, #0A1628 55%, #070F1C 100%) !important;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #081220 0%, #0A1628 55%, #070F1C 100%) !important;
+  background-size: 40px 40px, 40px 40px, 100% 100% !important;
+}
+
+footer.bg-terminal-surface {
+  padding-bottom: 4.5rem !important;
+}
+
+/* Elevated Rounded Hairline Cards (scoped cleanly away from SVG/inputs/modals/pills) */
+main article.border,
+main blockquote.border,
+main details.border,
+main button.hub-card-btn,
+main button.civix-tab,
+main .bg-surface-container-lowest.border:not(.inline-flex):not(.px-gutter-lg):not(.hub-region-btn),
+main .bg-surface-container-low.border:not(.inline-flex):not(.px-gutter-lg):not(.hub-region-btn) {
+  border-radius: 1.125rem !important;
+  box-shadow: 0 4px 20px -6px rgba(8, 18, 32, 0.05);
+}
+
+main article.border:not(.border-primary),
+main blockquote.border:not(.border-primary),
+main details.border:not(.border-primary),
+main button.hub-card-btn:not(.border-primary),
+main button.civix-tab:not(.border-primary),
+main .bg-surface-container-lowest.border:not(.border-primary):not(.inline-flex):not(.px-gutter-lg):not(.hub-region-btn),
+main .bg-surface-container-low.border:not(.border-primary):not(.inline-flex):not(.px-gutter-lg):not(.hub-region-btn) {
+  border-color: #DCE3EC !important;
+}
+
+main article.border:hover,
+main button.hub-card-btn:hover,
+main button.civix-tab:hover {
+  border-color: rgba(2, 156, 227, 0.55) !important;
+}
+
+main .bg-terminal-surface.border {
+  border-radius: 1.125rem !important;
+  background-color: #0D192C !important;
+  border-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+/* Micro-Pill Eyebrow Badges */
+main span.font-mono.uppercase,
+main div.inline-flex.font-mono {
+  border-radius: 9999px !important;
+}
+
+/* Clean Pill Inputs in Forms & Newsletter */
+main input[type="text"],
+main input[type="email"],
+main input[type="tel"],
+main select,
+main textarea,
+footer input[type="email"] {
+  border-radius: 0.875rem !important;
+  border-color: #DCE3EC !important;
+}
+
+main select {
+  padding-right: 2.25rem !important;
+}
+
+.material-symbols-outlined {
+  font-variant-numeric: normal !important;
+  font-feature-settings: "liga" 1 !important;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus,
+footer input[type="email"]:focus {
+  border-color: #029CE3 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(2, 156, 227, 0.14) !important;
+}
+
+/* Dark Hero / Footer text adjustments on #081220 */
+.bg-terminal-surface .text-on-primary-container,
+footer .text-on-primary-container {
+  color: #38BDF8 !important;
+}
+
+.wa-fab {
+  box-shadow: 0 12px 28px -6px rgba(5, 150, 105, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Hide floating reCAPTCHA v3 badge cleanly (visibility:hidden preserves v3 execution) */
+.grecaptcha-badge {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (min-width: 640px) {
+  footer > div:last-child > div {
+    padding-right: 9.5rem !important;
+  }
+}
